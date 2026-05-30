@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контент-план — июнь 2026</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg2: #f5f5f3;
+    --bg3: #efefed;
+    --text: #1a1a1a;
+    --text2: #6b6b6b;
+    --border: rgba(0,0,0,0.12);
+    --border2: rgba(0,0,0,0.22);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a1a;
+      --bg2: #252525;
+      --bg3: #2e2e2e;
+      --text: #f0f0ee;
+      --text2: #8a8a8a;
+      --border: rgba(255,255,255,0.12);
+      --border2: rgba(255,255,255,0.22);
+    }
+    .b-p{background:#042C53!important;color:#85B7EB!important}
+    .b-l{background:#4A1B0C!important;color:#F0997B!important}
+    .b-tz{background:#26215C!important;color:#AFA9EC!important}
+    .b-w{background:#04342C!important;color:#5DCAA5!important}
+    .b-sun{background:#412402!important;color:#EF9F27!important}
+    .b-my{background:#26215C!important;color:#AFA9EC!important}
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg3); color: var(--text); min-height: 100vh; }
+  .page { max-width: 680px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 12px; }
+  .title-area h1 { font-size: 18px; font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 6px; }
+  .title-area p { font-size: 13px; color: var(--text2); margin-top: 2px; }
+  .stats { display: flex; gap: 8px; }
+  .stat { background: var(--bg2); border-radius: var(--radius-md); padding: 6px 14px; text-align: center; }
+  .stat-num { font-size: 20px; font-weight: 500; color: var(--text); }
+  .stat-label { font-size: 11px; color: var(--text2); }
+  .progress-bar { background: var(--bg2); border-radius: 99px; height: 4px; margin-bottom: 1.5rem; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--text); border-radius: 99px; transition: width 0.4s; }
+
+  /* Legend */
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 1.25rem; }
+  .leg-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text2); }
+  .leg-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .dot-p{background:#378ADD}.dot-l{background:#D85A30}.dot-tz{background:#7F77DD}.dot-w{background:#1D9E75}.dot-sun{background:#BA7517}.dot-my{background:#7F77DD}
+
+  /* Filters */
+  .filters { display: flex; gap: 6px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .filter-btn { font-size: 12px; padding: 4px 12px; }
+  .filter-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+  /* Week label */
+  .week-label { font-size: 11px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; margin: 1.5rem 0 .6rem; padding-bottom: .4rem; border-bottom: 0.5px solid var(--border); }
+
+  /* Post cards */
+  .post-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: .875rem 1rem; margin-bottom: .6rem; display: grid; grid-template-columns: 24px 1fr auto; gap: .75rem; align-items: start; transition: opacity 0.2s; }
+  .post-card.sunday { border-left: 2px solid #BA7517; border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
+  .post-card.custom-card { border-left: 2px solid #7F77DD; border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
+  .post-card.done { opacity: 0.5; }
+  .post-card.done .post-title { text-decoration: line-through; color: var(--text2); }
+  .checkbox { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--border2); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; margin-top: 2px; flex-shrink: 0; transition: background 0.15s; }
+  .checkbox.checked { background: var(--text); border-color: var(--text); }
+  .checkbox i { font-size: 12px; color: var(--bg); }
+  .post-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 3px; line-height: 1.4; }
+  .post-desc { font-size: 12px; color: var(--text2); line-height: 1.5; }
+  .post-q { font-size: 12px; color: var(--text); margin-top: 6px; padding: 6px 10px; background: var(--bg2); border-radius: var(--radius-md); font-style: italic; line-height: 1.5; }
+  .post-meta { text-align: right; flex-shrink: 0; }
+  .post-day { font-size: 11px; color: var(--text2); white-space: nowrap; }
+  .badge { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: var(--radius-md); margin-top: 4px; white-space: nowrap; }
+  .b-p{background:#E6F1FB;color:#0C447C}
+  .b-l{background:#FAECE7;color:#712B13}
+  .b-tz{background:#EEEDFE;color:#3C3489}
+  .b-w{background:#E1F5EE;color:#085041}
+  .b-sun{background:#FAEEDA;color:#633806}
+  .b-my{background:#EEEDFE;color:#3C3489}
+  .icon-btn { background: transparent; border: none; padding: 4px 5px; cursor: pointer; color: var(--text2); font-size: 15px; border-radius: var(--radius-md); }
+  .icon-btn:hover { background: var(--bg2); color: var(--text); }
+  .empty { text-align: center; padding: 2rem; color: var(--text2); font-size: 14px; }
+  .tip { background: var(--bg2); border-radius: var(--radius-md); padding: .75rem 1rem; font-size: 12px; color: var(--text2); line-height: 1.6; margin-top: 1.5rem; display: flex; gap: .5rem; }
+  .tip i { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  /* Add form */
+  .add-box { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin-top: 2rem; }
+  .add-box h3 { font-size: 13px; font-weight: 500; color: var(--text2); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+  .field-label { font-size: 11px; color: var(--text2); margin-bottom: 3px; }
+  .field-wrap { margin-bottom: 8px; }
+  input[type=text], select, textarea {
+    width: 100%; font-size: 13px; font-family: inherit;
+    padding: 7px 10px; border-radius: var(--radius-md);
+    border: 0.5px solid var(--border); background: var(--bg2);
+    color: var(--text); outline: none; transition: border-color 0.15s;
+  }
+  input[type=text]:focus, select:focus, textarea:focus { border-color: var(--border2); }
+  textarea { min-height: 60px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .btn-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  button { cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 500; padding: 7px 14px; border-radius: var(--radius-md); border: 0.5px solid var(--border2); background: transparent; color: var(--text); transition: background 0.15s; }
+  button:hover { background: var(--bg2); }
+  .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn-primary:hover { opacity: 0.85; background: var(--text); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="title-area">
+      <h1><i class="ti ti-brand-telegram"></i> Контент-план — июнь 2026</h1>
+      <p>Telegram</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num" id="stat-total">0</div><div class="stat-label">всего</div></div>
+      <div class="stat"><div class="stat-num" id="stat-done">0</div><div class="stat-label">готово</div></div>
+      <div class="stat"><div class="stat-num" id="stat-left">0</div><div class="stat-label">осталось</div></div>
+    </div>
+  </div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progress" style="width:0%"></div></div>
+
+  <div class="legend">
+    <div class="leg-item"><span class="leg-dot dot-p"></span>работа со мной</div>
+    <div class="leg-item"><span class="leg-dot dot-l"></span>личное</div>
+    <div class="leg-item"><span class="leg-dot dot-tz"></span>терап. заметки</div>
+    <div class="leg-item"><span class="leg-dot dot-w"></span>практика</div>
+    <div class="leg-item"><span class="leg-dot dot-sun"></span>воскресный вопрос</div>
+    <div class="leg-item"><span class="leg-dot dot-my"></span>моё</div>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="setFilter('all',this)">Все</button>
+    <button class="filter-btn" onclick="setFilter('pending',this)">Не сделано</button>
+    <button class="filter-btn" onclick="setFilter('done',this)">Готово</button>
+  </div>
+
+  <div id="posts-list"></div>
+
+  <div class="tip"><i class="ti ti-bulb"></i><span>Воскресные вопросы чередуются: нечётные недели — про уходящую неделю, чётные — про наступающую. Вопросы написаны так, чтобы на них было легко ответить одним-двумя словами в комментарии.</span></div>
+
+  <div class="add-box">
+    <h3><i class="ti ti-plus"></i> Добавить пост</h3>
+    <div class="field-wrap">
+      <div class="field-label">Название поста</div>
+      <input type="text" id="f-title" placeholder="Например: Пост про границы в отношениях">
+    </div>
+    <div class="form-row-3">
+      <div>
+        <div class="field-label">Неделя</div>
+        <select id="f-week">
+          <option value="Неделя 1 — 2–8 июня">Неделя 1 (2–8 июня)</option>
+          <option value="Неделя 2 — 9–15 июня">Неделя 2 (9–15 июня)</option>
+          <option value="Неделя 3 — 16–22 июня">Неделя 3 (16–22 июня)</option>
+          <option value="Неделя 4 — 23–29 июня">Неделя 4 (23–29 июня)</option>
+        </select>
+      </div>
+      <div>
+        <div class="field-label">День недели</div>
+        <select id="f-day">
+          <option value="">— любой —</option>
+          <option>пн</option><option>вт</option><option>ср</option><option>чт</option><option>пт</option><option>сб</option><option>вс</option>
+        </select>
+      </div>
+      <div>
+        <div class="field-label">Категория</div>
+        <select id="f-type">
+          <option value="my">моё</option>
+          <option value="p">работа со мной</option>
+          <option value="l">личное</option>
+          <option value="tz">терап. заметки</option>
+          <option value="w">практика</option>
+          <option value="sun">воскресный вопрос</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-wrap">
+      <div class="field-label">Заметка (необязательно)</div>
+      <textarea id="f-desc" placeholder="Короткая идея или напоминание себе..."></textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="addPost()"><i class="ti ti-plus"></i> Добавить в план</button>
+      <button onclick="clearForm()">Очистить</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const BASE = [
+  {id:1,week:"Неделя 1 — 2–8 июня",day:"вт",type:"p",sunday:false,title:"Что происходит, когда ты приходишь ко мне",desc:"Пост «мой подход» — не перечисление методов, а ощущение изнутри. Как выглядит наша работа, чего ждать на первой сессии, что меняется.",q:null},
+  {id:2,week:"Неделя 1 — 2–8 июня",day:"чт",type:"l",sunday:false,title:"Адаптация к новой стране — что я поняла",desc:"Личный опыт переезда в Армению: что реально помогает, что удивило, какие психологические закономерности заметила на себе.",q:null},
+  {id:3,week:"Неделя 1 — 2–8 июня",day:"вс",type:"sun",sunday:true,title:"Воскресный вопрос #1 — про уходящую неделю",desc:"Первое воскресенье — смотрим назад. Рефлексия через один тёплый вопрос.",q:"«Если бы эта неделя была погодой — какой она была? И одно слово о том, как ты себя в ней чувствовал(а)»"},
+  {id:4,week:"Неделя 2 — 9–15 июня",day:"вт",type:"tz",sunday:false,title:"Терап. заметки: фантазии пугают сильнее реальности",desc:"Почему воображаемое «страшнее» того, что есть. Механизм, примеры из практики, короткий вопрос в конце.",q:null},
+  {id:5,week:"Неделя 2 — 9–15 июня",day:"чт",type:"w",sunday:false,title:"Мой ИИ-трекер: как я перестала всё держать в голове",desc:"Личная история + практика. Что это, зачем сделала, как работает. Скриншот или фото — аудитория любит «закулисье».",q:null},
+  {id:6,week:"Неделя 2 — 9–15 июня",day:"вс",type:"sun",sunday:true,title:"Воскресный вопрос #2 — про наступающую неделю",desc:"Второе воскресенье — смотрим вперёд. Одно намерение, не задача.",q:"«Чему ты хочешь уделить больше внимания на следующей неделе — не из списка дел, а из того, что важно для тебя?»"},
+  {id:7,week:"Неделя 3 — 16–22 июня",day:"пн",type:"p",sunday:false,title:"Как понять, что тебе нужна психологическая поддержка?",desc:"Мягкий «вход» для тех, кто думает об обращении к психологу. Не «иди к психологу», а «вот сигналы, которые стоит заметить».",q:null},
+  {id:8,week:"Неделя 3 — 16–22 июня",day:"ср",type:"tz",sunday:false,title:"Терап. заметки: когда «всё хорошо» — это тоже тревога",desc:"Про тревогу в моменты стабильности — феномен «жду, что что-то пойдёт не так». Из практики, коротко, с точным наблюдением.",q:null},
+  {id:9,week:"Неделя 3 — 16–22 июня",day:"пт",type:"l",sunday:false,title:"Раскраска для взрослых — и почему это работает",desc:"Личная рекомендация водной раскраски для релакса. Фото процесса + короткое объяснение, что происходит в голове во время монотонных занятий.",q:null},
+  {id:10,week:"Неделя 3 — 16–22 июня",day:"вс",type:"sun",sunday:true,title:"Воскресный вопрос #3 — про уходящую неделю",desc:"Снова смотрим назад — но другой угол: не про усталость, а про маленькое хорошее.",q:"«Что на этой неделе ты сделал(а) для себя — пусть совсем маленькое? Иногда это самое важное, что стоит заметить»"},
+  {id:11,week:"Неделя 4 — 23–29 июня",day:"вт",type:"w",sunday:false,title:"Техника: что делать, когда накрывает прямо сейчас",desc:"Конкретная практика для острого момента тревоги. Пошагово, просто, сохраняемо. Такие посты хорошо репостят — работает на рост канала.",q:null},
+  {id:12,week:"Неделя 4 — 23–29 июня",day:"чт",type:"p",sunday:false,title:"Работа со мной: частые вопросы перед первой сессией",desc:"«Страшно / не знаю с чего начать / а вдруг не поможет» — ответы на реальные сомнения. Снимает барьер для тех, кто думает, но не решается.",q:null},
+  {id:13,week:"Неделя 4 — 23–29 июня",day:"вс",type:"sun",sunday:true,title:"Воскресный вопрос #4 — про наступающую неделю",desc:"Последнее воскресенье месяца — про намерение и предвкушение.",q:"«Если бы следующая неделя могла подарить тебе одно ощущение — какое бы ты выбрал(а)? И что маленькое ты можешь сделать, чтобы оно появилось?»"}
+];
+
+const BADGE={p:['b-p','работа со мной'],l:['b-l','личное'],tz:['b-tz','терап. заметки'],w:['b-w','практика'],sun:['b-sun','воскр. вопрос'],my:['b-my','моё']};
+const WEEK_ORDER=["Неделя 1 — 2–8 июня","Неделя 2 — 9–15 июня","Неделя 3 — 16–22 июня","Неделя 4 — 23–29 июня"];
+const DAY_ORDER=["пн","вт","ср","чт","пт","сб","вс"];
+
+let done = JSON.parse(localStorage.getItem('cp_june_done')||'[]');
+let custom = JSON.parse(localStorage.getItem('cp_june_custom')||'[]');
+let nextId = custom.length ? Math.max(...custom.map(p=>p.id))+1 : 1000;
+let filter = 'all';
+
+function allPosts(){ return [...BASE,...custom]; }
+function save(){ localStorage.setItem('cp_june_done',JSON.stringify(done)); localStorage.setItem('cp_june_custom',JSON.stringify(custom)); }
+
+function toggle(id){
+  if(done.includes(id)) done=done.filter(x=>x!==id); else done.push(id);
+  save(); render();
+}
+
+function deleteCustom(id){
+  custom=custom.filter(p=>p.id!==id);
+  done=done.filter(x=>x!==id);
+  save(); render();
+}
+
+function addPost(){
+  const title=document.getElementById('f-title').value.trim();
+  if(!title){ document.getElementById('f-title').style.borderColor='#E24B4A'; return; }
+  document.getElementById('f-title').style.borderColor='';
+  const week=document.getElementById('f-week').value;
+  const day=document.getElementById('f-day').value;
+  const type=document.getElementById('f-type').value;
+  const desc=document.getElementById('f-desc').value.trim();
+  custom.push({id:nextId++,week,day,type,sunday:day==='вс'&&type==='sun',custom:true,title,desc:desc||null,q:null});
+  save(); clearForm(); render();
+}
+
+function clearForm(){
+  document.getElementById('f-title').value='';
+  document.getElementById('f-week').value='Неделя 1 — 2–8 июня';
+  document.getElementById('f-day').value='';
+  document.getElementById('f-type').value='my';
+  document.getElementById('f-desc').value='';
+}
+
+function setFilter(f,btn){
+  filter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function render(){
+  const all=allPosts();
+  const total=all.length, d=done.length;
+  document.getElementById('stat-total').textContent=total;
+  document.getElementById('stat-done').textContent=d;
+  document.getElementById('stat-left').textContent=total-d;
+  document.getElementById('progress').style.width=total?Math.round(d/total*100)+'%':'0%';
+
+  let filtered=all;
+  if(filter==='pending') filtered=all.filter(p=>!done.includes(p.id));
+  if(filter==='done') filtered=all.filter(p=>done.includes(p.id));
+
+  if(!filtered.length){
+    document.getElementById('posts-list').innerHTML='<div class="empty">Нет постов в этой категории.</div>';
+    return;
+  }
+
+  const sorted=[...filtered].sort((a,b)=>{
+    const wi=WEEK_ORDER.indexOf(a.week)-WEEK_ORDER.indexOf(b.week);
+    if(wi!==0) return wi;
+    return DAY_ORDER.indexOf(a.day)-DAY_ORDER.indexOf(b.day);
+  });
+
+  let html='', lastWeek='';
+  sorted.forEach(p=>{
+    if(p.week!==lastWeek){ html+=`<div class="week-label">${p.week}</div>`; lastWeek=p.week; }
+    const isDone=done.includes(p.id);
+    const [bc,bl]=BADGE[p.type]||BADGE['my'];
+    html+=`<div class="post-card${p.sunday?' sunday':''}${p.custom?' custom-card':''}${isDone?' done':''}">
+      <div class="checkbox${isDone?' checked':''}" onclick="toggle(${p.id})">
+        ${isDone?'<i class="ti ti-check"></i>':''}
+      </div>
+      <div>
+        <p class="post-title">${p.title}</p>
+        ${p.desc?`<p class="post-desc">${p.desc}</p>`:''}
+        ${p.q?`<p class="post-q">${p.q}</p>`:''}
+      </div>
+      <div class="post-meta">
+        ${p.day?`<span class="post-day">${p.day}</span><br>`:''}
+        <span class="badge ${bc}">${bl}</span>
+        ${p.custom?`<br><button class="icon-btn" onclick="deleteCustom(${p.id})" title="Удалить"><i class="ti ti-trash"></i></button>`:''}
+      </div>
+    </div>`;
+  });
+  document.getElementById('posts-list').innerHTML=html;
+}
+
+render();
+</script>
+</body>
+</html>
